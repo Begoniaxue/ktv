@@ -3,16 +3,30 @@ import { ref, computed, onMounted } from 'vue'
 import { Heart, Music } from 'lucide-vue-next'
 import PageHeader from '@/components/PageHeader.vue'
 import SongCard from '@/components/SongCard.vue'
+import Pagination from '@/components/Pagination.vue'
 import { useFavoriteStore } from '@/stores/favorite'
 import type { Song } from '@/types'
 
 const favoriteStore = useFavoriteStore()
+const pageSize = 10
+const currentPage = ref(1)
 
-const favoriteSongs = computed(() => favoriteStore.favoriteSongs)
+const favoriteSongsAll = computed(() => favoriteStore.favoriteSongs)
 const favoriteCount = computed(() => favoriteStore.favoriteCount)
+const totalPages = computed(() => Math.ceil(favoriteCount.value / pageSize))
+
+const favoriteSongs = computed(() => {
+  const start = (currentPage.value - 1) * pageSize
+  const end = start + pageSize
+  return favoriteSongsAll.value.slice(start, end)
+})
 
 const showToast = ref(false)
 const toastMessage = ref('')
+
+function handlePageChange(page: number) {
+  currentPage.value = page
+}
 
 function handleSongAdded(song: Song) {
   toastMessage.value = `已添加「${song.name}」到播放队列`
@@ -23,6 +37,7 @@ function handleSongAdded(song: Song) {
 }
 
 onMounted(() => {
+  currentPage.value = 1
   favoriteStore.loadFavorites()
 })
 </script>
@@ -42,7 +57,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="flex-1 overflow-y-auto pr-4">
+      <div class="flex-1 overflow-y-auto pr-8">
         <div v-if="favoriteSongs.length === 0" class="flex items-center justify-center h-96">
           <div class="text-center">
             <Heart :size="100" class="mx-auto text-ktv-textMuted/20 mb-6" :fill="'currentColor'" />
@@ -57,10 +72,18 @@ onMounted(() => {
             :key="song.id"
             :song="song"
             :show-rank="true"
-            :rank="index + 1"
+            :rank="(currentPage - 1) * 10 + index + 1"
             :show-actions="true"
             size="large"
             @add="handleSongAdded"
+          />
+
+          <Pagination
+            v-if="totalPages > 1"
+            :current-page="currentPage"
+            :total-pages="totalPages"
+            :total="favoriteCount"
+            @change="handlePageChange"
           />
         </div>
       </div>

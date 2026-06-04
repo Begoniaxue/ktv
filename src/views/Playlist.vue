@@ -139,7 +139,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="flex-1 overflow-y-auto pr-4">
+      <div class="flex-1 overflow-y-auto pr-8">
         <div v-if="waitingItems.length === 0" class="flex items-center justify-center h-48">
           <div class="text-center">
             <p class="text-2xl text-ktv-textMuted">待播队列为空</p>

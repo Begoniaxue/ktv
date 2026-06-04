@@ -13,6 +13,7 @@
   --ktv-green: #10b981;
   --ktv-text: #e2e8f0;
   --ktv-text-muted: #94a3b8;
+  --ktv-player-height: 9rem;
 
   --font-display: 'Orbitron', 'Noto Sans SC', sans-serif;
   --font-body: 'Noto Sans SC', sans-serif;
@@ -26,8 +27,8 @@
 
 html,
 body {
-  width: 1920px;
-  height: 1080px;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   background-color: var(--ktv-bg-dark);
   font-family: var(--font-body);
@@ -37,11 +38,35 @@ body {
 }
 
 #app {
-  width: 1920px;
-  height: 1080px;
+  width: 100%;
+  height: 100%;
+  min-width: 1280px;
+  min-height: 720px;
   background: linear-gradient(135deg, var(--ktv-bg-dark) 0%, var(--ktv-bg) 50%, var(--ktv-bg-dark) 100%);
   position: relative;
   overflow: hidden;
+}
+
+html.mobile-viewport #app {
+  min-width: unset;
+  min-height: unset;
+  height: auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+html.mobile-viewport #app::before,
+html.mobile-viewport #app::after {
+  display: none;
+}
+
+html.mobile-viewport,
+html.mobile-viewport body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: auto;
+  min-height: 100%;
 }
 
 #app-layout {
@@ -49,6 +74,37 @@ body {
   height: 100%;
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+#app-layout.mobile-layout {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.page-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#app-layout.mobile-layout .page-container {
+  flex: 1;
+  min-height: auto;
+  overflow: visible;
+}
+
+.player-placeholder {
+  width: 100%;
+  flex-shrink: 0;
 }
 
 #app::before {
@@ -79,16 +135,6 @@ body {
   background-size: 40px 40px;
   pointer-events: none;
   z-index: 0;
-}
-
-.page-container {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: calc(100% - 144px);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
 }
 
 h1, h2, h3, h4, h5, h6 {

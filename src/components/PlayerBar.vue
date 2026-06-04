@@ -9,6 +9,7 @@ import {
   VolumeX,
   Mic,
   Music,
+  Forward,
 } from 'lucide-vue-next'
 import { usePlayerStore } from '@/stores/player'
 import { usePlaylistStore } from '@/stores/playlist'
@@ -53,7 +54,7 @@ function handleVolumeDown() {
 </script>
 
 <template>
-  <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1920px] h-36 bg-ktv-bgDark/95 backdrop-blur-xl border-t border-ktv-border z-50">
+  <div class="fixed bottom-0 left-0 right-0 w-full h-36 bg-ktv-bgDark/95 backdrop-blur-xl border-t border-ktv-border z-50">
     <div class="w-full h-full flex items-center px-8">
       <div class="absolute top-0 left-0 right-0 h-2 bg-ktv-border">
         <div
@@ -100,6 +101,14 @@ function handleVolumeDown() {
           @click="handleNext"
         >
           <SkipForward :size="32" />
+        </button>
+
+        <button
+          class="w-20 h-16 rounded-2xl flex items-center justify-center gap-2 bg-ktv-card border-2 border-ktv-accent text-ktv-accent hover:bg-ktv-accent hover:text-white hover:shadow-neon-pink transition-all duration-300 active:scale-95"
+          @click="handleNext"
+        >
+          <Forward :size="24" />
+          <span class="text-lg font-bold">切歌</span>
         </button>
       </div>
 

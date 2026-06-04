@@ -9,6 +9,7 @@ export interface Song {
   category: string
   hot: number
   pinyin: string
+  audioUrl: string
 }
 
 export interface Singer {
@@ -17,6 +18,7 @@ export interface Singer {
   avatar: string
   gender: 'male' | 'female' | 'group'
   hot: number
+  pinyin: string
 }
 
 export interface PlayItem {
@@ -40,6 +42,14 @@ export interface ApiResponse<T> {
   message: string
 }
 
+export interface PaginatedResponse<T> {
+  list: T[]
+  total: number
+  page: number
+  size: number
+  totalPages: number
+}
+
 export type CategoryType = 'hot' | 'new' | 'mandarin' | 'cantonese' | 'foreign' | 'old'
 
 export const CategoryLabels: Record<CategoryType, string> = {
@@ -49,6 +59,14 @@ export const CategoryLabels: Record<CategoryType, string> = {
   cantonese: '粤语',
   foreign: '外语',
   old: '老歌',
+}
+
+export interface RoomInfo {
+  id: string
+  name: string
+  floor: number
+  capacity: number
+  status: 'idle' | 'singing' | 'paused'
 }
 
 export type SingerGender = 'male' | 'female' | 'group' | 'all'

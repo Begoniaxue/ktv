@@ -66,7 +66,7 @@ export const usePlaylistStore = defineStore('playlist', () => {
     if (!currentItem.value && items.value.length === 0) {
       playItem.status = 'playing'
       const playerStore = usePlayerStore()
-      playerStore.setCurrentSong(song)
+      playerStore.playSong(song)
     }
 
     items.value.push(playItem)
@@ -93,7 +93,7 @@ export const usePlaylistStore = defineStore('playlist', () => {
       if (nextIndex !== -1) {
         items.value[nextIndex].status = 'playing'
         const playerStore = usePlayerStore()
-        playerStore.setCurrentSong(items.value[nextIndex].song)
+        playerStore.playSong(items.value[nextIndex].song)
       }
     }
 
@@ -137,7 +137,7 @@ export const usePlaylistStore = defineStore('playlist', () => {
       currentIndex.value = nextIndex
 
       const playerStore = usePlayerStore()
-      playerStore.setCurrentSong(items.value[nextIndex].song)
+      playerStore.playSong(items.value[nextIndex].song)
 
       try {
         await playlistApi.nextSong()

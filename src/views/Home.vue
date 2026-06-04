@@ -93,7 +93,8 @@ function navigateTo(route: string) {
 
       <div
         v-if="playlistStore.waitingCount > 0"
-        class="flex items-center gap-3 px-6 py-3 rounded-full bg-ktv-card border border-ktv-primary shadow-neon-purple"
+        class="flex items-center gap-3 px-6 py-3 rounded-full bg-ktv-card border border-ktv-primary shadow-neon-purple cursor-pointer hover:scale-105 hover:shadow-neon-glow transition-all duration-300 active:scale-95"
+        @click="navigateTo('/playlist')"
       >
         <ListMusic :size="28" class="text-ktv-primary" />
         <span class="text-xl font-bold text-ktv-text">已点 {{ playlistStore.waitingCount }} 首</span>

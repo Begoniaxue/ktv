@@ -5,6 +5,7 @@ import Singer from '@/views/Singer.vue'
 import Rank from '@/views/Rank.vue'
 import Playlist from '@/views/Playlist.vue'
 import Favorite from '@/views/Favorite.vue'
+import MobileOrder from '@/views/MobileOrder.vue'
 
 const routes = [
   {
@@ -36,6 +37,12 @@ const routes = [
     path: '/favorite',
     name: 'favorite',
     component: Favorite,
+  },
+  {
+    path: '/mobile',
+    name: 'mobile',
+    component: MobileOrder,
+    meta: { isMobile: true },
   },
 ]
 

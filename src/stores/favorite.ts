@@ -18,7 +18,7 @@ export const useFavoriteStore = defineStore('favorite', () => {
   }
 
   function isFavorite(songId: string): boolean {
-    return storageIsFavorite(songId)
+    return favoriteIds.value.includes(songId)
   }
 
   function toggleFavorite(songId: string): boolean {

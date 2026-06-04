@@ -1,6 +1,6 @@
 import type { Singer } from '@/types'
 
-const generateAvatarUrl = (seed: string) => 
+const generateAvatarUrl = (seed: string) =>
   `https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=${encodeURIComponent(seed)}&image_size=square`
 
 export const mockSingers: Singer[] = [
@@ -9,139 +9,239 @@ export const mockSingers: Singer[] = [
     name: '周杰伦',
     avatar: generateAvatarUrl('male singer portrait jay chou style'),
     gender: 'male',
-    hot: 9999
+    hot: 9999,
+    pinyin: 'zhoujielun',
   },
   {
     id: 's2',
     name: '陈奕迅',
     avatar: generateAvatarUrl('male singer portrait eason chan style'),
     gender: 'male',
-    hot: 9800
+    hot: 9800,
+    pinyin: 'chenyixun',
   },
   {
     id: 's3',
     name: '刘若英',
     avatar: generateAvatarUrl('female singer portrait rene liu style'),
     gender: 'female',
-    hot: 8800
+    hot: 8800,
+    pinyin: 'liuruoying',
   },
   {
     id: 's4',
     name: '邓紫棋',
     avatar: generateAvatarUrl('female singer portrait gem tang style'),
     gender: 'female',
-    hot: 9000
+    hot: 9000,
+    pinyin: 'dengziqi',
   },
   {
     id: 's5',
     name: '薛之谦',
     avatar: generateAvatarUrl('male singer portrait xue zhiqian style'),
     gender: 'male',
-    hot: 8700
+    hot: 8700,
+    pinyin: 'xuezhiqian',
   },
   {
     id: 's6',
     name: 'Ed Sheeran',
     avatar: generateAvatarUrl('male singer portrait ed sheeran style'),
     gender: 'male',
-    hot: 9500
+    hot: 9500,
+    pinyin: 'edsheeran',
   },
   {
     id: 's7',
     name: 'Beyond',
     avatar: generateAvatarUrl('rock band group portrait beyond style'),
     gender: 'group',
-    hot: 9600
+    hot: 9600,
+    pinyin: 'beyond',
   },
   {
     id: 's8',
     name: '田馥甄',
     avatar: generateAvatarUrl('female singer portrait hebe tian style'),
     gender: 'female',
-    hot: 8600
+    hot: 8600,
+    pinyin: 'tianfuzhen',
   },
   {
     id: 's9',
     name: '于文文',
     avatar: generateAvatarUrl('female singer portrait kelly yu style'),
     gender: 'female',
-    hot: 8200
+    hot: 8200,
+    pinyin: 'yuwenwen',
   },
   {
     id: 's10',
     name: '袁娅维',
     avatar: generateAvatarUrl('female singer portrait tia ray style'),
     gender: 'female',
-    hot: 8300
+    hot: 8300,
+    pinyin: 'yuanyawei',
   },
   {
     id: 's11',
     name: 'Luis Fonsi',
     avatar: generateAvatarUrl('male singer portrait luis fonsi style'),
     gender: 'male',
-    hot: 9400
+    hot: 9400,
+    pinyin: 'luisfonsi',
   },
   {
     id: 's12',
     name: 'Imagine Dragons',
     avatar: generateAvatarUrl('rock band group imagine dragons style'),
     gender: 'group',
-    hot: 9200
+    hot: 9200,
+    pinyin: 'imaginedragons',
   },
   {
     id: 's13',
     name: '买辣椒也用券',
     avatar: generateAvatarUrl('female singer portrait indie style'),
     gender: 'female',
-    hot: 8500
+    hot: 8500,
+    pinyin: 'mailajiaoyeyongquan',
   },
   {
     id: 's14',
     name: '音阙诗听',
     avatar: generateAvatarUrl('music group chinese style'),
     gender: 'group',
-    hot: 8100
+    hot: 8100,
+    pinyin: 'yinqueshiting',
   },
   {
     id: 's15',
     name: '萨顶顶',
     avatar: generateAvatarUrl('female singer portrait sa dingding style'),
     gender: 'female',
-    hot: 8000
+    hot: 8000,
+    pinyin: 'sadingding',
   },
   {
     id: 's16',
     name: '林俊杰',
     avatar: generateAvatarUrl('male singer portrait jj lin style'),
     gender: 'male',
-    hot: 9300
+    hot: 9300,
+    pinyin: 'linjunjie',
   },
   {
     id: 's17',
     name: '王力宏',
     avatar: generateAvatarUrl('male singer portrait wang leehom style'),
     gender: 'male',
-    hot: 9100
+    hot: 9100,
+    pinyin: 'wanglihong',
   },
   {
     id: 's18',
     name: '张惠妹',
     avatar: generateAvatarUrl('female singer portrait a-mei style'),
     gender: 'female',
-    hot: 8900
+    hot: 8900,
+    pinyin: 'zhanghuimei',
   },
   {
     id: 's19',
     name: '五月天',
     avatar: generateAvatarUrl('rock band mayday group portrait'),
     gender: 'group',
-    hot: 9700
+    hot: 9700,
+    pinyin: 'wuyuetian',
   },
   {
     id: 's20',
-    name: 'S.H.E',
-    avatar: generateAvatarUrl('girl group S.H.E portrait'),
+    name: 'Nana',
+    avatar: generateAvatarUrl('male singer nana portrait'),
+    gender: 'male',
+    hot: 8900,
+    pinyin: 'nana',
+  },
+  {
+    id: 's21',
+    name: 'Eagles',
+    avatar: generateAvatarUrl('rock band eagles group portrait'),
     gender: 'group',
-    hot: 9000
+    hot: 9200,
+    pinyin: 'eagles',
+  },
+  {
+    id: 's22',
+    name: 'The Beatles',
+    avatar: generateAvatarUrl('rock band the beatles group portrait'),
+    gender: 'group',
+    hot: 9500,
+    pinyin: 'thebeatles',
+  },
+  {
+    id: 's23',
+    name: 'Queen',
+    avatar: generateAvatarUrl('rock band queen group portrait'),
+    gender: 'group',
+    hot: 9700,
+    pinyin: 'queen',
+  },
+  {
+    id: 's24',
+    name: 'Celine Dion',
+    avatar: generateAvatarUrl('female singer celine dion portrait'),
+    gender: 'female',
+    hot: 9600,
+    pinyin: 'celinedion',
+  },
+  {
+    id: 's25',
+    name: '邓丽君',
+    avatar: generateAvatarUrl('female singer teresa teng portrait classic'),
+    gender: 'female',
+    hot: 9500,
+    pinyin: 'denglijun',
+  },
+  {
+    id: 's26',
+    name: '张震岳',
+    avatar: generateAvatarUrl('male singer ayal komod portrait'),
+    gender: 'male',
+    hot: 8800,
+    pinyin: 'zhangzhenyue',
+  },
+  {
+    id: 's27',
+    name: '光良',
+    avatar: generateAvatarUrl('male singer michael wong portrait'),
+    gender: 'male',
+    hot: 9200,
+    pinyin: 'guangliang',
+  },
+  {
+    id: 's28',
+    name: '梁静茹',
+    avatar: generateAvatarUrl('female singer fish leong portrait'),
+    gender: 'female',
+    hot: 9100,
+    pinyin: 'liangjingru',
+  },
+  {
+    id: 's29',
+    name: '孙燕姿',
+    avatar: generateAvatarUrl('female singer stefanie sun portrait'),
+    gender: 'female',
+    hot: 9000,
+    pinyin: 'sunyanzi',
+  },
+  {
+    id: 's30',
+    name: '蔡依林',
+    avatar: generateAvatarUrl('female singer jolin tsai portrait'),
+    gender: 'female',
+    hot: 8900,
+    pinyin: 'caiyilin',
   },
 ]

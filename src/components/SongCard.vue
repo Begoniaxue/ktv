@@ -78,7 +78,7 @@ defineExpose({
       <p class="text-ktv-textMuted/60 text-sm mt-1">{{ formatDuration(song.duration) }}</p>
     </div>
 
-    <div v-if="showActions" class="flex items-center gap-4">
+    <div v-if="showActions" class="flex items-center gap-4 flex-shrink-0">
       <button
         class="w-16 h-16 rounded-xl flex items-center justify-center bg-ktv-primary/20 text-ktv-primary hover:bg-ktv-primary hover:text-white transition-all duration-300 active:scale-95"
         @click.stop="handleToggleFavorite"
@@ -94,7 +94,7 @@ defineExpose({
       </button>
     </div>
 
-    <div v-else class="flex items-center gap-3">
+    <div v-else class="flex items-center gap-3 flex-shrink-0">
       <button
         class="w-14 h-14 rounded-xl flex items-center justify-center bg-ktv-border/50 text-ktv-textMuted hover:bg-ktv-accent hover:text-white transition-all duration-300 active:scale-95"
         @click.stop="handleTop"
